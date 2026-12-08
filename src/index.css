@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f4efe8;
+  --bg-surface: #ebe3d6;
+  --bg-elevated: #fbf8f3;
+  --bg-travertine: #d8cbb8;
+  --text-primary: #2a211b;
+  --text-secondary: #5c4e43;
+  --text-muted: #6f6358;
+  --accent-brass: #997642;
+  --accent-brass-bright: #b08d57;
+  --accent-olive: #565b49;
+  --border-hairline: rgba(42, 33, 27, 0.14);
+  --border-strong: rgba(42, 33, 27, 0.28);
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+.dark {
+  --bg-canvas: #15110e;
+  --bg-surface: #1f1915;
+  --bg-elevated: #28201b;
+  --bg-travertine: #352b24;
+  --text-primary: #f2ece3;
+  --text-secondary: #cfc3b4;
+  --text-muted: #a69888;
+  --accent-brass: #c9a46b;
+  --accent-brass-bright: #d4b27c;
+  --accent-olive: #8e947b;
+  --border-hairline: rgba(242, 236, 227, 0.14);
+  --border-strong: rgba(242, 236, 227, 0.28);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 600ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::selection {
+    background-color: var(--accent-brass);
+    color: #fbf8f3;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-brass);
+    outline-offset: 3px;
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-sans-body {
+  font-family: var(--font-sans);
+}
+
+/* Subtle analog film grain overlay */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark .film-grain-overlay {
+  opacity: 0.045;
+}
+
+/* Editorial underline link animation */
+.editorial-link {
+  position: relative;
+  display: inline-block;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Hide custom cursor when reduced motion is active or on touch screens */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .custom-cursor-layer {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

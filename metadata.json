@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Solenne — Bespoke Interior Architecture",
+  "description": "Spaces that feel like you. Quiet luxury residential, hospitality, and commercial interior architecture by Clara Vance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
